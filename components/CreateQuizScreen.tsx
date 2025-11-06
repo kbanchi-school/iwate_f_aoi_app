@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { QuizGroup, Question } from '../types';
+import { QuizGroup, Question, User } from '../types';
 
 interface CreateQuizScreenProps {
   onSaveGroup: (newGroup: QuizGroup) => void;
   onBack: () => void;
+  currentUser: User;
 }
 
-const CreateQuizScreen: React.FC<CreateQuizScreenProps> = ({ onSaveGroup, onBack }) => {
+const CreateQuizScreen: React.FC<CreateQuizScreenProps> = ({ onSaveGroup, onBack, currentUser }) => {
   const [groupTitle, setGroupTitle] = useState('');
   const [questions, setQuestions] = useState<Question[]>([]);
   
@@ -51,6 +52,7 @@ const CreateQuizScreen: React.FC<CreateQuizScreenProps> = ({ onSaveGroup, onBack
       id: `g${Date.now()}`,
       title: groupTitle,
       questions,
+      creatorId: currentUser.id,
     };
     onSaveGroup(newGroup);
     onBack();

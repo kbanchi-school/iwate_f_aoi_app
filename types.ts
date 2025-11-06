@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 export type View = 'home' | 'quiz' | 'shop' | 'ranking' | 'createQuiz';
@@ -19,6 +18,8 @@ export interface Accessory {
 
 export interface User {
   id: string;
+  email: string;
+  password: string;
   nickname: string;
   avatarId: string;
   accessoryIds: string[];
@@ -27,6 +28,7 @@ export interface User {
   isTeacher: boolean;
   ownedAvatarIds: string[];
   ownedAccessoryIds: string[];
+  className?: string;
 }
 
 export interface Question {
@@ -41,6 +43,7 @@ export interface QuizGroup {
   id: string;
   title: string;
   questions: Question[];
+  creatorId?: string;
 }
 
 export interface RankingEntry {

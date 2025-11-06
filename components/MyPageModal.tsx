@@ -48,6 +48,13 @@ const MyPageModal: React.FC<MyPageModalProps> = ({ user, onClose, onSave }) => {
             </div>
             
             <div className="mb-4">
+              <label className="block text-md font-semibold text-slate-700 mb-2">学級</label>
+              <p className="w-full px-4 py-2 bg-slate-200/70 text-slate-700 rounded-lg shadow-inner text-base">
+                  {user.className || '未設定'}
+              </p>
+            </div>
+            
+            <div className="mb-4">
               <p className="block text-md font-semibold text-slate-700 mb-2">アバター</p>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-4">
                 {AVATARS.filter(a => user.ownedAvatarIds.includes(a.id)).map(avatar => (

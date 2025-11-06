@@ -4,11 +4,12 @@ import { QuizGroup, User } from '../types';
 interface QuizScreenProps {
   quizGroups: QuizGroup[];
   user: User;
+  users: User[];
   onQuizComplete: (newPoints: number, correctAnswers: number) => void;
   onBack: () => void;
 }
 
-const QuizScreen: React.FC<QuizScreenProps> = ({ quizGroups, user, onQuizComplete, onBack }) => {
+const QuizScreen: React.FC<QuizScreenProps> = ({ quizGroups, user, users, onQuizComplete, onBack }) => {
   const [selectedGroup, setSelectedGroup] = useState<QuizGroup | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -111,7 +112,7 @@ const QuizScreen: React.FC<QuizScreenProps> = ({ quizGroups, user, onQuizComplet
                   key={index}
                   onClick={() => handleAnswer(index)}
                   disabled={selectedAnswer !== null}
-                  className={`p-4 text-lg font-bold rounded-lg shadow-md transition-all duration-200 border-2 ${buttonClass} ${selectedAnswer === null ? 'transform hover:scale-105' : ''}`}
+                  className={`p-4 sm:p-5 text-lg sm:text-xl font-bold rounded-lg shadow-md transition-all duration-200 border-2 ${buttonClass} ${selectedAnswer === null ? 'transform hover:scale-105' : ''}`}
                 >
                   {option}
                 </button>
@@ -134,19 +135,23 @@ const QuizScreen: React.FC<QuizScreenProps> = ({ quizGroups, user, onQuizComplet
     <div className="w-full max-w-2xl mx-auto p-4">
       <h2 className="text-4xl font-bold text-center mb-8 text-slate-800">問題を選ぼう！</h2>
       <div className="space-y-4">
-        {quizGroups.map(group => (
-          <button
-            key={group.id}
-            onClick={() => setSelectedGroup(group)}
-            className="w-full text-left p-6 bg-white/70 backdrop-blur-lg rounded-2xl shadow-lg hover:shadow-xl hover:bg-indigo-50/50 transition-all duration-300 flex justify-between items-center border border-white/50 transform hover:-translate-y-1"
-          >
-            <div>
-              <h3 className="text-xl font-bold text-indigo-700">{group.title}</h3>
-              <p className="text-slate-500 font-semibold">{group.questions.length} 問</p>
-            </div>
-            <span className="text-3xl font-bold text-indigo-300">›</span>
-          </button>
-        ))}
+        {quizGroups.map(group => {
+          const creator = users.find(u => u.id === group.creatorId);
+          return (
+            <button
+              key={group.id}
+              onClick={() => setSelectedGroup(group)}
+              className="w-full text-left p-6 bg-white/70 backdrop-blur-lg rounded-2xl shadow-lg hover:shadow-xl hover:bg-indigo-50/50 transition-all duration-300 flex justify-between items-center border border-white/50 transform hover:-translate-y-1"
+            >
+              <div>
+                <h3 className="text-xl font-bold text-indigo-700">{group.title}</h3>
+                <p className="text-slate-500 font-semibold">{group.questions.length} 問</p>
+                {creator && <p className="text-sm text-slate-400 mt-1">作成者: {creator.nickname}</p>}
+              </div>
+              <span className="text-3xl font-bold text-indigo-300">›</span>
+            </button>
+          )
+        })}
       </div>
     </div>
   );

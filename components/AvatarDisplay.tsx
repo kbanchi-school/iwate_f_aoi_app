@@ -17,7 +17,7 @@ const AvatarDisplay: React.FC<AvatarDisplayProps> = ({ avatarId, accessoryIds, c
   const getAccessoryClassName = (accessoryId: string) => {
     switch(accessoryId) {
       case 'accessory1': // ぼうし
-        return 'absolute w-[70%] top-[-10%] left-1/2 -translate-x-1/2';
+        return 'absolute w-[70%] top-[-25%] left-1/2 -translate-x-1/2';
       case 'accessory2': // サングラス
         return 'absolute w-[70%] top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2';
       case 'accessory3': // メガネ
@@ -27,7 +27,7 @@ const AvatarDisplay: React.FC<AvatarDisplayProps> = ({ avatarId, accessoryIds, c
       case 'accessory5': // 王冠
         return 'absolute w-[60%] top-[-5%] left-1/2 -translate-x-1/2';
       case 'accessory6': // プロペラ帽
-        return 'absolute w-[60%] top-[5%] left-1/2 -translate-x-1/2';
+        return 'absolute w-[60%] top-[-15%] left-1/2 -translate-x-1/2';
       case 'accessory7': // ヒゲ
         return 'absolute w-[50%] top-[62%] left-1/2 -translate-x-1/2';
       case 'accessory8': // ヘッドホン

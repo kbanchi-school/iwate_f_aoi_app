@@ -29,7 +29,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ user, setView, onMyPageOpen }) 
         </h1>
       </header>
       
-      <div className="w-full max-w-md bg-white/70 backdrop-blur-lg rounded-2xl shadow-lg shadow-indigo-200/50 p-6 flex items-center justify-between border border-white/50">
+      <div className="w-full max-w-lg bg-white/70 backdrop-blur-lg rounded-2xl shadow-lg shadow-indigo-200/50 p-6 flex items-center justify-between border border-white/50">
         <div className="flex items-center space-x-4">
           <AvatarDisplay avatarId={user.avatarId} accessoryIds={user.accessoryIds} className="w-20 h-20 drop-shadow-md" />
           <div>
@@ -45,7 +45,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ user, setView, onMyPageOpen }) 
         </button>
       </div>
 
-      <main className="w-full max-w-md grid grid-cols-1 md:grid-cols-2 gap-5">
+      <main className="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {menuItems.map(item => (
           <button 
             key={item.name} 
